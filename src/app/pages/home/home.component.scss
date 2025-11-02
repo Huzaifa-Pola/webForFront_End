@@ -1,0 +1,344 @@
+// component css goes here
+.hero-section {
+  height: 100vh;
+  background: url("https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920")
+    no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+.hero-section h1 {
+  font-size: 4rem;
+  animation: fadeInDown 2s ease;
+}
+.hero-section p {
+  font-size: 1.5rem;
+  margin-top: 20px;
+  animation: fadeInUp 2s ease;
+}
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.categories {
+  padding: 50px 0;
+  flex-wrap: wrap;
+}
+.categories .card {
+  transition: transform 0.3s;
+}
+.categories .card:hover {
+  transform: scale(1.05);
+}
+.category {
+  width: 100%;
+  padding: 0px;
+  margin: 25px 0;
+}
+// .div-card{
+//     // width:20%;
+//     // aspect-ratio:1;
+//     height:150px;
+//     padding:10px;
+//     border: 1px solid lightgrey;
+//     background-color: whitesmoke;
+//     text-align:center;
+// }
+
+.cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200.77px;
+  width: 216.98px;
+
+  // aspect-ratio: 1;
+  /* background-color: rgba(0, 0, 0, 0.559); */
+  /* text-align: center; */
+  padding: 5px 0px 5px 5px;
+  /* position: relative; */
+  position: relative;
+  transition: all 3s linear 2s;
+  // border: 1px solid lightgrey;
+}
+
+.cards:hover {
+  transition: all 4s linear 2s;
+  position: sticky;
+}
+
+.cards img:hover {
+  transition: all 4s linear 2s;
+  box-shadow: 3px 4px 7px 2px rgba(166, 163, 163, 0.272);
+}
+
+.cards img {
+  // height: 200.77px;
+  border: 1px solid lightgrey;
+
+  //  width: 204.98px;
+  height: 200.77px;
+  width: 214.98px;
+  // aspect-ratio: 1;
+  background-color: rgba(0, 0, 0, 0.643);
+  border-radius: 15px;
+}
+
+.cards h2 {
+  font-size: 18.5px;
+  font-family: Poppins, sans-serif;
+  font-weight: 900;
+  width: 143px;
+  height: 23px;
+  color: rgb(190, 250, 50);
+  position: absolute;
+  top: 7%;
+  left: 10%;
+}
+
+.cards span {
+  font-size: 17.32px;
+  font-family: Poppins, sans-serif;
+  /* width: 119px;
+                                height: 24px; */
+  /* color: white; */
+  text-align: center;
+  /* line-height: 25px; */
+  border-radius: 5px;
+  padding: 2px 10px;
+  background-color: white;
+  position: absolute;
+  top: 85%;
+  left: 70%;
+  /* z-index: -1; */
+}
+
+.parent {
+  margin-top: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  /* position: static; */
+  /* overflow: hidden; */
+  transition: all 4s linear 2s;
+}
+
+/* 📱 Mobile Responsive */
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cards {
+    width: 180px;
+    height: 180px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  .card-container:hover {
+    transform: none; /* Hover effect disable on touch devices */
+  }
+}
+
+/* 🖥 Tablet Responsive */
+@media (max-width: 1024px) {
+  .row {
+    justify-content: space-around;
+  }
+
+  .cards {
+    width: 200px;
+    height: 200px;
+  }
+}
+
+.texts h2 {
+  font-size: 19.26px;
+  font-family: "Poppins", sans-serif;
+  padding-bottom: 5px;
+  font-weight: bolder;
+}
+
+.texts p {
+  font-size: 17.28px;
+  font-family: Poppins, sans-serif;
+  padding-left: 2px;
+  padding-bottom: 3px;
+  /* letter-spacing: 1px; */
+}
+
+/* cards */
+.parent-feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* position: static; */
+  /* overflow: hidden; */
+  transition: all 4s linear 2s;
+}
+
+.card-feature {
+  height: 296.77px;
+  /* width: 296.98px; */
+  aspect-ratio: 1;
+  /* background-color: rgba(0, 0, 0, 0.559); */
+  /* text-align: center; */
+  padding: 5px 0px 5px 5px;
+  /* position: relative; */
+  position: relative;
+  transition: all 3s linear 2s;
+}
+
+.card-feature:hover {
+  transition: all 4s linear 2s;
+  position: sticky;
+}
+
+.card-feature img:hover {
+  transition: all 4s linear 2s;
+  box-shadow: 3px 4px 7px 2px rgba(166, 163, 163, 0.272);
+}
+
+.card-feature img {
+  height: 279.67px;
+  /* width: 279.67px; */
+  aspect-ratio: 1;
+  background-color: rgba(0, 0, 0, 0.643);
+  border-radius: 15px;
+}
+
+.card-feature h2 {
+  font-size: 17.32px;
+  font-family: Poppins, sans-serif;
+  width: 143px;
+  height: 21px;
+  color: white;
+  position: absolute;
+  top: 7%;
+  left: 7%;
+}
+
+.card-feature span {
+  font-size: 17.32px;
+  font-family: Poppins, sans-serif;
+  /* width: 119px;
+                              height: 24px; */
+  /* color: white; */
+  text-align: center;
+  /* line-height: 25px; */
+  border-radius: 5px;
+  padding: 2px 10px;
+  background-color: white;
+  position: absolute;
+  top: 85%;
+  left: 50%;
+  /* z-index: -1; */
+}
+
+/* cards */
+h1 {
+  line-height: 25px;
+  text-align: center;
+  margin: auto;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-style: italic;
+  font-weight: 600;
+}
+.bor-h1 {
+  width: 150px;
+  height: 5px;
+  background-color: rgb(184, 182, 182);
+  border-radius: 15px;
+  margin: auto;
+  margin-bottom: 3px;
+  margin-top: 2px;
+  font-size: 33px;
+}
+.bor-h1:hover {
+  width: 250px;
+}
+.featured-container {
+  text-align: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.featured-container h1 {
+  font-size: 24px;
+  font-weight: bold;
+  display: inline-block;
+  border-bottom: 3px solid #f4a261;
+  padding-bottom: 5px;
+}
+
+.products-grid {
+  display: flex;
+  align-self: center;
+  // justify-content: space-evenly;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  position: relative;
+  width: 280px;
+  overflow: hidden;
+  height: 300px;
+
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-info {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.74);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.product-card:hover .product-info {
+  // display: flex;
+  margin-top: 20px;
+  height: 100%;
+  opacity: 1;
+}
+.image-implement {
+  height: 230px;
+}

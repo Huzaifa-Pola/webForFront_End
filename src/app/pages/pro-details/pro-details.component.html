@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Detail</title>
+  
+</head>
+
+<body>
+    <div class="container fade-in" *ngFor="let dataProduct of dataProduct">
+        <!-- No *ngFor here -->
+        <div >
+          <img [src]="dataProduct.image" [alt]="dataProduct.name" class="product-image" style="background-clip: padding-box;background-size: contain;object-fit: cover;background-blend-mode: multiply;filter: opacity(100%);">
+        </div>
+      
+        <div class="details">
+          <h2 class="title">{{ dataProduct.name }}</h2>
+          <p class="category">{{ dataProduct.category.category }}</p>
+          
+      
+          <div class="ratings">
+            ⭐⭐⭐⭐☆
+            <p class="reviews">4/5 (123 reviews)</p>
+          </div>
+          <br>
+          <div class="price">
+            <span class="old-price">$50000</span>
+            <span class="new-price">${{ dataProduct.price }}</span>
+             <span *ngIf="dataProduct.status === 'DisActive'" style="color: red;font-size: 18px;margin-left: 170px;font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;"> Out Of Stock </span>   
+          </div>
+          <br>
+      
+          <p class="description">{{ dataProduct.description }}</p>
+          <br>
+          <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Laborum, ad perferendis dolores beatae corrupti praesentium quaerat harum doloribus dolore distinctio ab accusamus consectetur fugit, eaque commodi ipsam explicabo architecto numquam!</p>
+      
+          <!-- <ul class="product-info">
+            <li><strong>Model:</strong> {{ dataProduct.model }}</li>
+            <li><strong>Material:</strong> {{ dataProduct.material }}</li>
+            <li><strong>Delivery:</strong> {{ dataProduct.delivery }}</li>
+          </ul> -->
+          <br><br><br>
+          <div class="form-container">
+            <label for="quantity" class="quantity-label">Quantity</label>
+            <input type="number" id="quantity" min="1" value="1" class="quantity-input" *ngIf="dataProduct.status === 'Active'">
+            <input type="number" id="quantity" min="0" value="0" class="quantity-input" readonly *ngIf="dataProduct.status === 'DisActive'" [disabled]="dataProduct.status === 'DisActive'">
+            <!-- <button class="add-to-cart" (click)="CartDataOverLay(dataProduct)">Add to Cart</button> -->
+            <button  [disabled]="dataProduct.status === 'DisActive'" [ngClass]="{'disabled-item': dataProduct.status === 'DisActive','cart-button':dataProduct.status === 'Active'}" (click)="CartDataOverLay(dataProduct)"><i class="fas fa-shopping-cart" ></i> Add to Cart</button>
+
+          </div>
+        </div>
+      </div>
+      
+</body>
+
+</html>

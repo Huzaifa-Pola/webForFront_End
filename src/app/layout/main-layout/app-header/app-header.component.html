@@ -1,0 +1,482 @@
+<!--component html goes here -->
+<!-- <div class="card">
+
+  <p-tabMenu [model]="items" [activeItem]="activeItem" (onTabChange)="onTabChange($event)"></p-tabMenu>
+
+
+</div> -->
+<header>
+  <div class="main">
+    <div class="logo">
+      <img
+        src="../../../../assets/images/logo_images.png"
+        alt=""
+        style="height: 110px; width: 150px"
+      />
+    </div>
+    <div class="nav">
+      <nav>
+        <a (click)="goToPage('/Home')">Home</a>
+        <a (click)="goToPage('/About')">About</a>
+        <a (click)="goToPage('/Product')">Product</a>
+        <a (click)="goToPage('/Cart')">Cart</a>
+        <a (click)="goToPage('/Service')">Service</a>
+        <!-- <a
+          (click)="goToPage('/History')"
+          class="new"
+          *ngIf="!loginButton"
+          style="
+            margin-top: 15px;
+            font-size: 17px;
+            cursor: pointer;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
+              'Lucida Sans', Arial, sans-serif;
+            font-style: italic;
+            margin-right: 40px;
+            text-decoration: none;
+          "
+          >Order History</a
+        > -->
+        <a
+          (click)="goToPage('/Account/dashboard')"
+          class="new"
+          *ngIf="!loginButton"
+          style="
+            margin-top: 15px;
+            font-size: 17px;
+            cursor: pointer;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
+              'Lucida Sans', Arial, sans-serif;
+            font-style: italic;
+            margin-right: 40px;
+            text-decoration: none;
+          "
+          >Account</a
+        >
+      </nav>
+    </div>
+  </div>
+  <p-toast></p-toast>
+  <p-confirmDialog></p-confirmDialog>
+  <div class="over">
+    <div class="searchs handle">
+      <input
+        type="text"
+        class="search-bar"
+        placeholder="Search Products.."
+       
+        style="border-radius: 20px; padding: 3px 10px; padding-left: 44px"
+        (input)="filterProducts($event, searchOverlay)"
+      />
+      <button class="btnCart handle-btn" (click)="showSearchBar()" >
+        <i class="pi pi-search"></i>
+      </button>
+      <p-overlayPanel  #searchOverlay [showCloseIcon]="true" [style]="{ width: '450px' } "  class="product-list-overlay">
+      
+          <p-table [scrollable]="true " [value]="productData"
+          scrollHeight="250px" >
+          <ng-template pTemplate="body"   let-product> 
+        <div   >
+
+          <div
+            style="
+              width: 98.9%;
+              height: 70px;
+              background-color: #ddd;
+              display: flex;
+              align-items: center;
+              justify-content: baseline;
+              flex-direction: row;
+              padding: 3px 20px;
+              margin: 10px 0px;
+              border-radius: 5px;
+
+            "
+            (click)="goDetails(product)"
+          >
+            <div style="width: 60px;               
+">
+              <img
+                [src]="product.image"
+                [alt]="product.name"
+                style="width: 50px; height: 50px; border-radius: 5px;"
+              />
+            </div>
+            <div
+              style="
+                width: 80%;
+                display: flex;
+                justify-content: center;
+                align-items:start;
+                flex-direction: column;
+                padding: 0 15px;
+              "
+            >
+              <div style="font-weight: 600;font-size: 17px;font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">  {{product.name}}</div>
+              <div style="font-weight: 600;"><span style="font-size: 13px;font-weight: 100;font-family: Arial, Helvetica, sans-serif;"><sup>Rs. </sup></span>  {{product.price}}</div>
+            </div>
+            <div style="width: 100px;   display: flex;
+                justify-content: end;align-items: end;font-size: 14px;font-weight: 500;font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif">{{product.status}}</div>
+          </div>
+        </div>
+      </ng-template>
+    
+        </p-table>  
+     
+      </p-overlayPanel>
+    </div>
+
+    <button
+      class="btnCart"
+      (click)="op.toggle($event)"
+      style="position: relative"
+      (click)="cartShopping()"
+    >
+      <i class="pi pi-shopping-cart">
+        <span
+          *ngIf="cartCount > 0"
+          pBadge
+          style="
+            position: absolute;
+            top: -2px;
+            right: -1px;
+            background-color: #4285f4;
+            color: #ffffff;
+            border-radius: 80%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            /* border: 2px solid rgb(255, 255, 255); */
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+          "
+        >
+          {{ cartCount }}
+        </span>
+      </i>
+    </button>
+    <p-overlayPanel #op [showCloseIcon]="true" [style]="{ width: '800px' }" >
+      <ng-template pTemplate>
+        <div>
+          <table style="margin: 3px 0 7px 0; margin-left: 45%">
+            <p
+              style="font-size: 18px; font-weight: bold; color: red"
+              *ngIf="cartArray.length === 0"
+              class="alert alert-danger"
+            >
+              No Cart Found
+            </p>
+
+            <tr *ngIf="cartArray.length > 0">
+              <th colspan="8">
+                <span
+                  style="
+                    font-size: 18px;
+                    font-family: 'Gill Sans', 'Gill Sans MT', Calibri,
+                      'Trebuchet MS', sans-serif;
+                  "
+                  >Total : {{ calculateAmount() }}</span
+                >
+              </th>
+              <!-- <th colspan="4"  ><span style="font-size: 18px;font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;" ></span></th> -->
+            </tr>
+          </table>
+        </div>
+        <p-table
+          [value]="cartArray"
+          selectionMode="single"
+          [(selection)]="selectedProduct"
+          (onRowSelect)="onRowSelect($event)"
+          [paginator]="false"
+          [rows]="5"
+          [scrollable]="true"
+          scrollHeight="250px"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th>S.No</th>
+              <th pSortableColumn="Name">
+                Name<p-sortIcon field="name"></p-sortIcon>
+              </th>
+              <th>Image</th>
+              <th pSortableColumn="price">
+                Price<p-sortIcon field="price"></p-sortIcon>
+              </th>
+              <th>Qty</th>
+              <th>Amount</th>
+              <th>Remove</th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-cart let-i="rowIndex">
+            <tr>
+              <td style="text-align: center">{{ i + 1 }}</td>
+              <td style="text-align: center">{{ cart.name }}</td>
+              <td style="text-align: center">
+                <img
+                  [src]="cart.image"
+                  alt="No Image"
+                  style="height: 40px; width: 70px"
+                />
+              </td>
+              <td style="text-align: center">{{ cart.price }}</td>
+              <td style="text-align: center; width: auto">
+                <button
+                  class="btnCart"
+                  style="
+                    margin: 0;
+                    height: 30px;
+                    width: 30px;
+                    background-color: yellow;
+                    text-align: center;
+                    margin: 3px;
+                  "
+                  (click)="RemoveQty(cart)"
+                  [disabled]="cart.qty == 1 ? true : false"
+                >
+                  <i
+                    class="pi pi-minus"
+                    style="font-size: 10px; font-weight: 900"
+                  ></i>
+                </button>
+                {{ cart.qty }}
+                <button
+                  class="btnCart"
+                  style="
+                    margin: 0;
+                    height: 30px;
+                    width: 30px;
+                    background-color: red;
+                    color: white;
+                    text-align: center;
+                    margin: 3px;
+                  "
+                  (click)="addQty(cart)"
+                >
+                  <i
+                    class="pi pi-plus"
+                    style="font-size: 10px; font-weight: 900"
+                  ></i>
+                </button>
+              </td>
+
+              <td style="text-align: center">{{ cart.qty * cart.price }}</td>
+              <td style="text-align: center">
+                <button
+                  class="btnCart"
+                  style="
+                    margin: 0;
+                    height: 35px;
+                    width: 35px;
+                    background-color: springgreen;
+                  "
+                  (click)="removeCart(i)"
+                >
+                  <i
+                    class="pi pi-times"
+                    style="font-size: 10px; font-weight: 500"
+                  ></i>
+                </button>
+              </td>
+              <!-- <td></td> -->
+            </tr>
+            <!-- <tr *ngIf="cartArray?.length === 0">
+                <td colspan="7">
+                  <h5>No Item In Cart</h5>
+
+                </td>
+              </tr> -->
+          </ng-template>
+          <ng-template pTemplate="footer">
+            <tr *ngIf="cartArray.length > 0">
+              <td colspan="7">
+                <button
+                  type="button"
+                  class="btn btn-outline-success"
+                  style="
+                    width: 30%;
+                    padding: 10px;
+                    text-align: center;
+                    justify-content: space-between;
+                    margin-left: 35%;
+                    margin-top: 5px;
+                  "
+                  (click)="placeOrder()"
+                >
+                  <i class="pi pi-map-marker"></i>&nbsp;&nbsp; Place Order
+                </button>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </ng-template>
+    </p-overlayPanel>
+    <div class="div" *ngIf="!loginButton">
+      <button
+        class="btn btn-outline-warning"
+        (click)="logOut()"
+        style="
+          margin-top: 15px;
+          height: 40px;
+          width: 130px;
+
+          border-radius: 12px;
+          font-weight: 600;
+        "
+      >
+        LogOut &nbsp;<i class="pi pi-sign-out"></i>
+      </button>
+    </div>
+    <div class="div" *ngIf="loginButton">
+      <button class="btn login" (click)="showDialog()">
+        <i class="pi pi-sign-in"></i>&nbsp;&nbsp;Login
+      </button>
+    </div>
+
+    <p-dialog [(visible)]="visible" header="🛒 Online Shopping" [modal]="true">
+      <form
+        *ngIf="!accountCreate"
+        [style]="{ width: '350px' }"
+        [formGroup]="loginFormGroup"
+      >
+        <p *ngIf="this.cartArray.length > 0" class="text-center">
+          Please login first!
+        </p>
+        <img
+          src="../../../../assets/images/logo_images.png"
+          alt=""
+          style="width: 200px; height: 100px"
+        />
+
+        <!-- Email input -->
+        <div data-mdb-input-init class="form-outline mb-4">
+          <label class="form-label" for="form2Example1">Email address</label>
+          <input
+            type="email"
+            id="form2Example1"
+            class="form-control"
+            formControlName="email"
+          />
+        </div>
+
+        <!-- Password input -->
+        <div data-mdb-input-init class="form-outline mb-4">
+          <label class="form-label" for="form2Example2">Password</label>
+          <input
+            type="password"
+            id="form2Example2"
+            class="form-control"
+            formControlName="password"
+          />
+        </div>
+
+        <!-- 2 column grid layout for inline styling -->
+        <div class="row mb-4">
+          <div class="col d-flex justify-content-center">
+            <!-- Checkbox -->
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                value=""
+                id="form2Example31"
+                checked
+              />
+              <label class="form-check-label" for="form2Example31">
+                Remember me
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit button -->
+        <button
+          type="button"
+          data-mdb-button-init
+          data-mdb-ripple-init
+          class="btn btn-primary btn-block mb-4 w-100"
+          (click)="login()"
+        >
+          Sign in
+        </button>
+
+        <!-- Register buttons -->
+        <div class="text-center">
+          <p (click)="creatAccount()">Create Account?</p>
+        </div>
+      </form>
+      <form
+        *ngIf="accountCreate"
+        [style]="{ width: '700px' }"
+        [formGroup]="customerFormSignUp"
+      >
+        <!-- <p>Please Create account for Purchasing!</p> -->
+        <div class="row">
+          <div data-mdb-input-init class="form-outline mb-4 col-6">
+            <label class="form-label" for="form2Example1">Name</label>
+            <input
+              type="text"
+              id="form2Example1"
+              class="form-control"
+              formControlName="name"
+            />
+          </div>
+          <!-- Email input -->
+          <div data-mdb-input-init class="form-outline mb-4 col-6">
+            <label class="form-label" for="form2Example1">Email address</label>
+            <input
+              type="email"
+              id="form2Example1"
+              class="form-control"
+              formControlName="email"
+            />
+          </div>
+          <div data-mdb-input-init class="form-outline mb-4 col-6">
+            <label class="form-label" for="form2Example2">Password</label>
+            <input
+              type="password"
+              id="form2Example2"
+              class="form-control"
+              formControlName="password"
+            />
+          </div>
+
+          <!-- Password input -->
+
+          <div data-mdb-input-init class="form-outline mb-4 col-6">
+            <label class="form-label" for="form2Example2">Address</label>
+            <input
+              type="text"
+              id="form2Example2"
+              class="form-control"
+              formControlName="address"
+            />
+          </div>
+          <div data-mdb-input-init class="form-outline mb-4 col-12">
+            <label class="form-label" for="form2Example2">Phone Number</label>
+            <input
+              type="number"
+              id="form2Example2"
+              class="form-control"
+              formControlName="phoneNumber"
+            />
+          </div>
+        </div>
+
+        <!-- Submit button -->
+        <button
+          type="button"
+          data-mdb-button-init
+          data-mdb-ripple-init
+          class="btn btn-primary btn-block mb-4 w-100"
+          (click)="signUP()"
+        >
+          Sign up
+        </button>
+      </form>
+    </p-dialog>
+  </div>
+</header>
+<div class="head-2"></div>

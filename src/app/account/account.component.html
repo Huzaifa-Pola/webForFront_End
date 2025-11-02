@@ -1,0 +1,15 @@
+<!--component html goes here -->
+<section style="width: 100vw;display: flex;justify-content: center;">
+<div class="contain">
+    <div class="slide-bar">
+        <div class="div-nav" (click)="goToDetails('Account/dashboard')">Dashboard</div>
+        <div class="div-nav" (click)="goToDetails('Account/orderHistory')">Order History</div>
+        <div class="div-nav"  (click)="goToDetails('Account/Favorites')">Wishlist</div>
+        <div class="div-nav" (click)="goToDetails('Account/Details')">Details</div>
+        <div class="div-nav">LogOut</div>
+    </div>
+    <div class="content">
+        <router-outlet></router-outlet>
+    </div>
+</div>
+</section>

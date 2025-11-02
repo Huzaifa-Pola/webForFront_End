@@ -1,0 +1,145 @@
+<!--component html goes here -->
+
+<!-- <style> -->
+
+<!-- </style> -->
+<!-- </head> -->
+<!-- <body> -->
+
+<section class="hero-section">
+  <div>
+    <h2 style="font-size: 45px;">
+      Welcome to
+      <a class="navbar-brand" id="pak"
+        >🛒 <span style="color: red">NexGen</span> Tec</a
+      >
+    </h2>
+    <p>Your one-electronics shop for all your needs</p>
+    <a href="../Product" class="btn btn-primary btn-lg mt-4">Shop Now</a>
+  </div>
+</section>
+
+<section id="categories" class="categories container">
+  <div style="width: 100%;height: 80px; display: flex;align-content: center;justify-content: center;flex-direction: column;margin-top: 13px;">
+    <h1 >Implementations</h1>
+    <div  class="bor-h1"></div>
+  </div>
+<br><br>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card">
+       <img class="image-implement" src="../../../assets/images/mobile.jfif" alt="">
+        <div class="card-body">
+          <h5 class="card-title">Mobiles</h5>
+          <p class="card-text">Discover amazing mobile sets items.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <img class="image-implement" src="../../../assets/images/luxury.jfif" alt="" >
+
+        <div class="card-body">
+          <h5 class="card-title">Luxury Items</h5>
+          <p class="card-text">Find the best luxury items here.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <img class="image-implement" src="../../../assets/images/enginnering.jfif" alt="">
+
+        <div class="card-body">
+          <h5 class="card-title">Machines Tech</h5>
+          <p class="card-text">Check out our latest arrivals for engineering Technique.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr />
+<section class="container">
+  <br />
+  <div style="width: 100%;height: 80px; display: flex;align-content: center;justify-content: center;flex-direction: column;">
+    <h1 >Explore Products</h1>
+    <div  class="bor-h1"></div>
+  </div>
+  <br>
+
+  <div class="category">
+    <div class="row">
+      <div
+        class="col-2"
+        *ngFor="let cat of categoryData"
+        style="display: flex; align-items: center; justify-content: center"
+        (click)="goToFilterProducts(cat)"
+      >
+        <div class="cards" style="margin-bottom: 10px">
+          <img [src]="cat.image || defaultImage" [alt]="cat.category" />
+          <h2>{{ cat.category }}</h2>
+          <!-- <span> <p class="rating" style="font-size: 10px">⭐⭐⭐</p></span> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <br />
+</section>
+<hr />
+<section style="width: 77%; height: auto" class="container">
+  <div style="width: 100%;height: 80px; display: flex;align-content: center;justify-content: center;flex-direction: column;">
+    <h1 >Featured Products</h1>
+    <div  class="bor-h1"></div>
+  </div>
+  <div style="width: 100%; height: 80px"></div>
+  <div class="texts">
+    <h3>🔥 Popular Items</h3>
+    <p>Most Order Right Now!</p>
+  </div>
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let item of newProductArray">
+        <img [src]="item.product.image" alt="{{ item.product.name }}" />
+        <div class="product-info">
+          <div style="text-align: left;margin-bottom: 30px;display: flex;align-items: center;justify-content: space-between;margin: 0 5px 20px;"><span style="margin-left: 5px;font-size: 7px;">Highly Sold Product</span> 
+            <span>          <p class="rating" style="margin-top: 10px;font-size: 10px;">⭐⭐⭐⭐⭐</p></span>
+            
+          </div>
+          <h3>{{ item.product.name }}</h3>
+          <br>
+          <p> Rs.{{ item.product.price }} PKR</p>
+          <p>InStock</p>
+        </div>
+      </div>
+    </div>
+    
+  <!-- </div> -->
+</section>
+<br /><br /><br />
+
+<!-- <div class="parent">
+<div class="cards">
+      <img src="zinger.jpg" alt="" />
+      <h2>Zinger Burger</h2>
+      <span>From Rs.270</span>
+    </div>
+    <div class="cards">
+      <img src="../../../assets/images/man-1 (1).jpeg" alt="" />
+      <h2>Chicken Sandwhich</h2>
+      <span>From Rs.300</span>
+    </div>
+    <div class="cards" style="overflow: hidden">
+        <img src="tikka.jpg" alt="" />
+        <h2>Chicken Tikka</h2>
+        <span>From Rs.700</span>
+      </div>
+    <div class="cards" style="overflow: hidden">
+      <img src="tikka.jpg" alt="" />
+      <h2>Chicken Tikka</h2>
+      <span>From Rs.700</span>
+    </div>
+</div> -->
+<footer class="bg-dark text-white py-3">
+  <div class="container text-center">
+    <p>&copy; 2025 E-Shop. All rights reserved.</p>
+  </div>
+</footer>

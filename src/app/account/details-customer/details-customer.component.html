@@ -1,0 +1,37 @@
+<!--component html goes here -->
+<div class="flex mt-5 ml-3 mb-5">
+    <div style="display: flex;align-items: center;justify-content: center;" class="mb-5 styling">
+        <img src="../../../assets/images/default-user.jfif" alt="" style="height: 120px;width: 120px;border-radius: 50%;border: 3px solid black;">
+        <h6>{{data.customer.customer.name}}</h6>
+    </div>
+    <div class="col-12 second-childrens">
+    <div class="col-4 mb-3">
+        <label for="" class="form-label">UserName :</label>
+        <input type="text" name="" id="" class="form-control" readonly [value]="data.customer.customer.name">
+    </div>
+    <div class="col-4 mb-3">
+        <label for="" class="form-label">Email Address :</label>
+
+        <input type="text" name="" id="" class="form-control" readonly [value]="data.customer.customer.email">
+    </div>
+    
+</div>
+<div class="col-12 second-childrens">
+    <div class="col-4 mb-3">
+        <label for="" class="form-label">Phone No :</label>
+        <input type="number" name="" id="" class="form-control" readonly [value]="data.customer.customer.phoneNumber">
+    </div>
+    <div class="col-4 mb-3">
+        <label for="" class="form-label">Password :</label>
+
+        <input type="text" name="" id="" class="form-control" readonly [value]="data.customer.customer.password">
+    </div>
+    
+</div>
+<div class="col-12  all-align">
+    <div class="col-10">
+        <label for="" class="form-label">Address :</label>
+        <input type="text" name="" id="" class="form-control ml-5" style="height: 60px;" readonly [value]="data.customer.customer.address">
+    </div>
+</div>
+</div>

@@ -1,0 +1,27 @@
+<div class="mt-4 my-5">
+    <h2 class="text-center">Favorite Products List</h2>
+    <br>
+    <div class="ms-5"><table>
+
+        <tr>
+            <!-- <th>S.no</th> -->
+            <th>Product Name</th>
+            <th>Price</th>
+            <th>Category Belongs To.</th>
+            <th>Image</th>
+            <th>Status</th>
+            <th>Remove</th>
+        </tr>
+        <tr *ngFor="let fav of favoriteData">
+            <td>{{fav.name}}</td>
+            <td>{{fav.price}}</td>
+            <td>{{fav.category?.category}}</td>
+            <td><img [src]="fav.image" alt="" style="height: 100px;width: 100px;"></td>
+            <td>{{fav.status}}</td>
+            <td><button (click)="remove(fav)"><i class="pi pi-times"></i></button></td>
+            <!-- <td>{{fav.name}}</td>
+            <td>{{fav.name}}</td> -->
+        </tr>
+    </table> </div>
+    
+</div>

@@ -1,0 +1,169 @@
+<!--component html goes here -->
+<div class="main" style="margin-top: 25px">
+  <div class="div-main-icons">
+    <div class="search category-dropdown">
+      <!-- <input
+      placeholder="Category "
+        type="text"
+        class="form-control col-3"
+        style="width: 250px; background-color: rgb(220, 252, 252)"
+      /> -->
+      <select class="form-control col-3" [(ngModel)]="categoryId" aria-placeholder="Select Category"
+        (change)="filterCategoryProduct()">
+        <option value="" selected>All</option>
+        <option [value]="cat._id" *ngFor="let cat of categoryData">
+          {{ cat.category }}
+        </option>
+      </select>
+    </div>
+
+    <div class="icons-grid-list">
+      <div class="price-sort">
+        <!-- <button>sort</button> -->
+        <select class="price-button">
+          <option selected>Sort Price</option>
+          <option value="">Highest</option>
+          <option value="">Lowest</option>
+        </select>
+      </div>
+      <div class="button-icons">
+        <button (click)="gridViewData(true)">
+          <i class="pi pi-th-large"></i></button><button (click)="gridViewData(false)">
+          <i class="pi pi-list"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="div container" *ngIf="showProduct">
+  <div class="content" *ngIf="!gridView">
+    <div class="list" *ngFor="let item of filteredProduct">
+      <div class="div-right">
+        <img [src]="item.image" (click)="navigateToDetailProduct(item)" />
+      </div>
+      <div class="div-left">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description }}</p>
+        <h4 class="price">{{ item.price }}</h4>
+        <button class="cart-button" (click)="CartDataOverLay(item)">
+          <i class="fas fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="save-button" title="Save Product In Favorites."> <i class="pi pi-plus-circle"
+            style=" background:  #fcaf74;border: none;border-radius: 50%;text-align: center;color: white;"></i></button>
+      </div>
+      <span class="status-label">{{ item.status }}</span>
+    </div>
+  </div>
+</div>
+<div class="div container" *ngIf="!showProduct">
+  <div class="content" *ngIf="!gridView">
+    <div class="list" *ngFor="let item of products">
+      <div class="div-right">
+        <img [src]="item.image" (click)="navigateToDetailProduct(item)" />
+      </div>
+      <div class="div-left">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description }}</p>
+        <h4 class="price">{{ item.price }}</h4>
+        <button class="cart-button" (click)="CartDataOverLay(item)">
+          <i class="fas fa-shopping-cart"></i> Add to Cart
+        </button>
+      </div>
+      <span class="status-label">{{ item.status }}</span>
+    </div>
+  </div>
+</div>
+<div class="container" *ngIf="gridView">
+  <div class="row" *ngIf="showProduct" style="
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    ">
+    <div class="col-3" *ngFor="let product of filteredProduct">
+      <div class="card">
+        <div class="card-head">
+          <div class="category">
+            <i class="pi pi-tag product-category-icon" style="margin-bottom: 3px"></i>
+            <h5>{{ product.category?.category }}</h5>
+          </div>
+          <!-- <h5>{{ product.status }}</h5> -->
+          <h3><button style=" background:  #fcaf74;border: none;border-radius: 50%;text-align: center;color: white;"
+              (click)="changeIconSave(product)"> <i class="fa fa-plus-circle" *ngIf="!product.add" 
+                style=" background:  #fcaf74;border: none;border-radius: 50%;text-align: center;color: white;"></i>
+              <i class="pi pi-check" style="color: green;font-size: 25px;" *ngIf="product.add">
+
+              </i></button></h3>
+        </div>
+        <div class="card-body">
+          <img [src]="product.image" alt="" (click)="navigateToDetailProduct(product)"
+            style="width: 150px; height: 150px; margin-top: 10px" />
+          <h4 class="name" style="margin-top: 15px">
+            {{ product.name }}
+          </h4>
+          <!-- <div class="description" style="margin-top: 5px">
+            {{ product.description }}
+          </div> -->
+          <!-- <p class="rating" style="margin-top: 10px">⭐⭐⭐⭐</p> -->
+        </div>
+        <div class="card-foot">
+          <h5 class="product-price">Rs. {{ product.price }}</h5>
+
+          <button class="cart-button" (click)="CartDataOverLay(product)" style="
+              background-color: #28a745;
+              height: 40px;
+              width: 40px;
+              border: 1px solid #ff7e5f;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            ">
+            <i class="pi pi-shopping-cart"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" *ngIf="!showProduct">
+    <div class="col-3" *ngFor="let product of products">
+      <div class="card">
+        <div class="card-head">
+          <div class="category">
+            <i class="pi pi-tag product-category-icon" style="margin-bottom: 3px"></i>
+            <h6>{{ product.category?.category }}</h6>
+          </div>
+          <!-- <h6>{{ product.status }}</h6> -->
+          <h3><button style=" background:  #fcaf74;border: none;border-radius: 50%;text-align: center;color: white;"
+              title="Save Product In Favorites."> <i class="fa fa-plus-circle"
+                style=" background:  #fcaf74;border: none;border-radius: 50%;text-align: center;color: white;"></i></button>
+          </h3>
+        </div>
+        <div class="card-body">
+          <img [src]="product.image" alt="" (click)="navigateToDetailProduct(product)"
+            style="width: 150px; height: 150px; margin-top: 10px" />
+          <h4 class="name" style="margin-top: 30px">
+            {{ product.name }}
+          </h4><br>
+          <!-- <div class="description" style="margin-top: 5px">
+            {{ product.description }}
+          </div> -->
+          <!-- <p class="rating" style="margin-top: 10px">⭐⭐⭐⭐</p> -->
+        </div>
+        <div class="card-foot">
+          <h6 class="product-price">Rs. {{ product.price }}</h6>
+          <button class="cart-button" style="
+              background-color: #28a745;
+              height: 40px;
+              width: 40px;
+              border: 1px solid #ff7e5f;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            " (click)="CartDataOverLay(product)">
+            <i class="pi pi-shopping-cart"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
